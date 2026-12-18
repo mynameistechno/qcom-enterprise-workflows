@@ -127,9 +127,9 @@ Push-surface design (in `qcom-reusable-workflows`, planned):
 - On `push` the job runs **upload-only** (SARIF → code scanning, exit 0), so it
   creates dismissible alerts for security-manager review and NEVER fails the push.
 - Enable/disable is an **admin decision, not a caller toggle**: gate the job on an
-  enterprise-level custom property **`run-zizmor-on-push`** (default `true`, only
-  admins can set `false` per repo). Do NOT expose it as an optional `enable-*`
-  workflow input that any repo dev could flip off.
+  enterprise-level custom property **`Require-actions-security-scan`** (boolean,
+  default `true`; only org admins can set it to `false` per repo). Do NOT expose
+  it as an optional `enable-*` workflow input that any repo dev could flip off.
 - Coverage boundary: this surface only reaches repos that CALL the reusable
   workflow. Repos that don't get PR-gate coverage only (no push scan) until the
   **GitHub App** long-term replacement lands (server-side scan on push webhooks
@@ -182,10 +182,10 @@ analysis provenance, which only the push surface / GitHub App resolves.
       once teams have adjusted.
 - [ ] **Push surface**: add a zizmor (upload-only) job to
       `qcom-reusable-workflows` orchestrator, gated on the enterprise custom
-      property `run-zizmor-on-push` (default true, admin-only to disable); ship via
-      the floating major tag.
-- [ ] Define the enterprise custom property `run-zizmor-on-push` (default `true`,
-      only admins can set `false` per repo).
+      property `Require-actions-security-scan` (default true, org-admin-only to
+      disable); ship via the floating major tag.
+- [x] Define the enterprise custom property `Require-actions-security-scan`
+      (boolean, default `true`, only org admins can set `false` per repo).
 - [ ] Confirm consuming repos can read this repo's policy via `GITHUB_TOKEN`.
 - [ ] Later phase: hash-pin `unpinned-uses` (remove remap → restore blocking).
 - [ ] Later phase: tooling to govern protected-rule inline ignores.
