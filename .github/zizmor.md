@@ -42,18 +42,24 @@ zizmor's rule documentation has remediation guidance for every audit:
 
 ## Currently blocking rules
 
-The following are treated as **blocking** (high severity):
+Any finding at **high** severity blocks the merge. The policy raises these
+audits to high so they always block:
 
 - `dangerous-triggers` — e.g. `pull_request_target` / `workflow_run` used unsafely.
 - `template-injection` — untrusted `${{ ... }}` expansion in `run:` and similar.
 - `github-env` — unsafe writes to `GITHUB_ENV` / `GITHUB_PATH`.
+
+Audits that zizmor already rates high by default also block, even though the
+policy does not list them. For example, `dangerous-checkout` flags
+`actions/checkout` steps that set `allow-unsafe-pr-checkout: true`.
 
 `unpinned-uses` (action pinning) is currently **advisory** and will become
 blocking in a later phase once migration tooling and communications are in place.
 The reusable workflows in `qualcomm/qcom-reusable-workflows` are exempt and can
 always be referenced by tag (e.g. `@v2`), so fixes to them roll out without a
 change in every calling repository.
-All other zizmor audits run at their default severity.
+All other zizmor audits run at their default severity; findings below high are
+advisory.
 
 ## Exceptions
 
@@ -149,3 +155,11 @@ with `security-events: write` and adopt via a floating major tag:
   change, then bump `ZIZMOR_CONFIG_REF` to the new commit SHA via PR.
 - Pinned versions: `zizmor-action` and `actions/checkout` are pinned by SHA in the
   scan workflow; bump them deliberately.
+- The zizmor binary is pinned separately with `ZIZMOR_VERSION`. Pinning the
+  action does not pin zizmor (its `version` input defaults to `latest`), and a
+  new zizmor release can add audits or change default severities, which changes
+  what blocks merges. Dependabot does not update `ZIZMOR_VERSION`: read the
+  [release notes](https://docs.zizmor.sh/release-notes/), check for new
+  high-severity audits, then bump it via PR. The pinned `zizmor-action` must
+  know about that zizmor version (it installs from a hash-locked list per
+  version), so a newer zizmor can require bumping the action first.

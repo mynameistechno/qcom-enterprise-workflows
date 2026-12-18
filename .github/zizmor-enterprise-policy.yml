@@ -12,9 +12,12 @@
 #     mentioned here still runs with its default severity (including the
 #     supply-chain audits: impostor-commit, known-vulnerable-actions,
 #     ref-confusion, typosquat-uses, cache-poisoning, bot-conditions, ...).
-#   * zizmor severities are: informational < low < medium < high. 
-#     The enterprise ruleset blocks merges on open HIGH alerts, so
+#   * zizmor severities are: informational < low < medium < high.
+#     The scan job fails (blocking the merge) on findings at or above
+#     ZIZMOR_FAIL_SEVERITY (default: high), so at the default
 #     `remap.severity: high` == "blocking" and anything below == "advisory".
+#     Audits that are HIGH by default (e.g. dangerous-checkout) block too,
+#     even though they are not listed here.
 #   * `remap.severity` is BLANKET: it re-grades every finding for that audit to
 #     the given level (e.g. high re-grades medium/low findings up to high).
 # =============================================================================

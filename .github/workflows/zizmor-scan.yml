@@ -18,13 +18,14 @@
 # for security managers) WITHOUT failing the push. A future GitHub App will
 # cover fork PRs and repos that don't call the reusable workflow. See zizmor.md.
 #
-# WHY NOT "Require code scanning results"? That rule fails closed when the tool
-# has no analysis for the repo, and FORK pull requests run with a read-only
-# token that cannot upload SARIF -- so it would block every fork PR forever.
-# Gating on job status instead works identically for fork and non-fork PRs
-# (the scan runs on `pull_request`, no secrets or write token required), which
-# is why we do NOT use the code-scanning-results rule. This mirrors Grafana's
-# at-scale zizmor rollout. See .github/zizmor.md.
+# WHY NOT "Require code scanning results"? That rule can only require a tool
+# that has ALREADY produced an analysis for the repo, and nothing central
+# produces one (the ruleset never runs on push). A repo with no analysis fails
+# closed and every PR blocks on "Waiting for Code Scanning results". (Fork PRs
+# are NOT the problem: they can upload SARIF.) Gating on job status has no such
+# dependency and works the same for fork and non-fork PRs, which is why we do
+# NOT use the code-scanning-results rule. This mirrors Grafana's at-scale zizmor
+# rollout. See .github/zizmor.md.
 #
 # Design notes (see .github/zizmor.md for details):
 #   * The central, trusted zizmor config is checked out from a PINNED COMMIT SHA
@@ -88,6 +89,15 @@ env:
   # block) while onboarding a fleet, then ratchet down high -> medium -> low.
   # Accepted values: never | informational | low | medium | high.
   ZIZMOR_FAIL_SEVERITY: high
+
+  # --- zizmor binary version --------------------------------------------------
+  # Pinning zizmor-action by SHA does NOT pin zizmor itself: the action's
+  # `version` input defaults to `latest`. A floating version lets a new zizmor
+  # release change which findings block merges (new audits, new default
+  # severities) without any PR here. Pin an exact release and bump it
+  # deliberately after reviewing the release notes. Dependabot does not update
+  # this value.
+  ZIZMOR_VERSION: 1.33.1
 
 jobs:
   zizmor:
@@ -205,6 +215,7 @@ jobs:
           fail-on-no-inputs: false
           online-audits: true
           persona: regular
+          version: ${{ env.ZIZMOR_VERSION }}
 
       # THE GATE. Always runs -- no write token needed, so it behaves identically
       # on fork PRs, no-GHAS repos, and normal PRs. Emits GitHub annotations and,
@@ -226,6 +237,7 @@ jobs:
           min-severity: ${{ steps.mode.outputs.gate_min_severity }}
           online-audits: true
           persona: regular
+          version: ${{ env.ZIZMOR_VERSION }}
 
       # Job summary: explain how this run was gated and where to see findings.
       - name: Summarize run
