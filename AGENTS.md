@@ -98,8 +98,9 @@ No-op for repos without a queue. `merge_group` is included in `zizmor-scan.yml`.
 - `persona: regular` (auditor/pedantic are too noisy for a fleet gate).
 - Pins: `zizmor-action` v0.9.2; `actions/checkout` v7.0.1 (both by SHA,
   Dependabot-managed). zizmor itself is pinned via `ZIZMOR_VERSION` (currently
-  1.33.1) because the action's `version` input defaults to `latest`; bump it
-  manually after reviewing release notes for new high-severity audits.
+  1.33.1) so action bumps cannot implicitly upgrade it (`version: latest`
+  resolves to the action's bundled lock); bump it manually after reviewing
+  release notes for new high-severity audits.
 - Default-high audits (e.g. `dangerous-checkout`, added in zizmor 1.33.0) block
   at the default threshold even though the policy does not list them.
 

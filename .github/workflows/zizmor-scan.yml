@@ -91,12 +91,13 @@ env:
   ZIZMOR_FAIL_SEVERITY: high
 
   # --- zizmor binary version --------------------------------------------------
-  # Pinning zizmor-action by SHA does NOT pin zizmor itself: the action's
-  # `version` input defaults to `latest`. A floating version lets a new zizmor
-  # release change which findings block merges (new audits, new default
-  # severities) without any PR here. Pin an exact release and bump it
-  # deliberately after reviewing the release notes. Dependabot does not update
-  # this value.
+  # With the default `version: latest`, the pinned action installs whatever
+  # zizmor its own bundled lock names, so every action bump (e.g. a Dependabot
+  # PR) can silently upgrade zizmor several releases -- and with it which
+  # findings block merges (new audits, new default severities). Setting the
+  # version explicitly keeps action bumps and rule changes separate: bump this
+  # deliberately after reviewing the zizmor release notes. Dependabot does not
+  # update this value.
   ZIZMOR_VERSION: 1.33.1
 
 jobs:

@@ -155,10 +155,12 @@ with `security-events: write` and adopt via a floating major tag:
   change, then bump `ZIZMOR_CONFIG_REF` to the new commit SHA via PR.
 - Pinned versions: `zizmor-action` and `actions/checkout` are pinned by SHA in the
   scan workflow; bump them deliberately.
-- The zizmor binary is pinned separately with `ZIZMOR_VERSION`. Pinning the
-  action does not pin zizmor (its `version` input defaults to `latest`), and a
-  new zizmor release can add audits or change default severities, which changes
-  what blocks merges. Dependabot does not update `ZIZMOR_VERSION`: read the
+- The zizmor version is set explicitly with `ZIZMOR_VERSION`. Without it, the
+  action's default `version: latest` installs the zizmor its own bundled lock
+  names, so bumping the action (e.g. a Dependabot PR) can quietly upgrade zizmor
+  by several releases. New zizmor releases can add audits or change default
+  severities, which changes what blocks merges. Dependabot does not update
+  `ZIZMOR_VERSION`: read the
   [release notes](https://docs.zizmor.sh/release-notes/), check for new
   high-severity audits, then bump it via PR. The pinned `zizmor-action` must
   know about that zizmor version (it installs from a hash-locked list per
