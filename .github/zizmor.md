@@ -139,7 +139,8 @@ with `security-events: write` and adopt via a floating major tag:
 - On `push`, the job runs **upload-only** (SARIF → code scanning, exit 0): it
   creates dismissible alerts and never fails the push.
 - Enable/disable is an **admin decision**, gated on the enterprise custom property
-  **`run-zizmor-on-push`** (default `true`; only admins can set `false` per repo) —
+  **`Require-actions-security-scan`** (default `true`; only org admins can set it
+  to `false` per repo) —
   not an optional workflow input that any repo dev could turn off.
 - This surface only reaches repos that call the reusable workflow. Repos that don't
   get PR-gate coverage only until the GitHub App lands.
