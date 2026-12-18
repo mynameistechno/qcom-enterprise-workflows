@@ -78,7 +78,7 @@ env:
   # (or be tampered with) without an auditable, reviewed commit. Bump the SHA
   # via PR whenever the central config changes (see .github/zizmor.md > For maintainers).
   ZIZMOR_CONFIG_REPO: qualcomm/qcom-enterprise-workflows
-  ZIZMOR_CONFIG_REF: 578114c8bb53926f0ef6950ea23eb0bd52a2ab37
+  ZIZMOR_CONFIG_REF: be9d8a209717f2d12c85dc05c9f11635913b65a5
   ZIZMOR_CONFIG_PATH: .github/zizmor-enterprise-policy.yml
 
   # --- Blocking threshold -----------------------------------------------------
